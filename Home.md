@@ -1,5 +1,12 @@
 # Welcome to the foss4gNL vector tiles workshop wiki!
 
+
+## Start Here
+
+Download all the workshop materials:
+
+https://github.com/NieneB/foss4gNL_vector_tiles/archive/master.zip
+
 ## Beginners
 
 You need your laptop with:
