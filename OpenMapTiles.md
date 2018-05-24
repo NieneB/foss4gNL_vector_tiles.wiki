@@ -15,9 +15,11 @@ Size: 910.34 MB / Format: MBTiles (PBF)
 
 
 ## 2.  Install the server
-
+    
+    docker pull klokantech/tileserver-gl
     docker run --rm -it -v $(pwd):/data -p 8080:80 klokantech/openmaptiles-server
 
+https://tileserver.readthedocs.io/en/latest/installation.html#docker
 
 ## 3. Follow the step-by-step guide
 
@@ -26,3 +28,4 @@ Visit the web interface at http://localhost:8080/ or click in the Preview window
 
 ## 4. Use the tiles in your own MapboxGL map
 
+In your `style.json` 

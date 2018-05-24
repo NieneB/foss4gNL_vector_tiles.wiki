@@ -15,7 +15,7 @@
 2. [[Tegola]]
 3. [[T-rex]]
 3. [[Glyphs]]
-4. [[Sprites]]
+4. [[Sprite]]
 
 **In case you need it:**
 * [[Troubleshooting]]

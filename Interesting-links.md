@@ -77,3 +77,4 @@
 * https://github.com/mapbox/tippecanoe
 
 
+https://www.mapbox.com/resources/guide-to-map-design-part-1.pdf
