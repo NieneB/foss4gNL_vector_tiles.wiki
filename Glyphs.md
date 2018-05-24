@@ -46,3 +46,18 @@ In your `style.json`:
 ## Tutorial:
 
 https://developer.tomtom.com/maps-sdk-web/tutorials-advanced/creating-custom-glyphs
+
+
+# genfontgl
+Another tool 
+
+A simple command line tool to generate fonts for Mapbox GL via fontnik without gzipping the result.
+https://github.com/sabas/genfontgl
+
+https://www.npmjs.com/package/genfontgl
+
+    npm install genfontgl
+    
+    genfontgl OpenSans-Regular.ttf [output location]
+
+    npm run genfontgl -- OpenSans-Regular.ttf [output location]

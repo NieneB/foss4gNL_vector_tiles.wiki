@@ -1,5 +1,4 @@
-
-## Making our own `style.json`
+# Making our own `style.json`
 
 De stijl link `style: 'mapbox://styles/nieneb/cjg3h8yp80oi82rldxukpu0oi',` bevat alles wat nodig is om vector tiles te laten zien:
 
@@ -34,7 +33,7 @@ var map = new mapboxgl.Map({
 
 <!-- :no_entry_sign: [Solution](extra/03_eigen_stijl.html) -->
 
-## Het Stijl bestand.
+## the style.json
 
 The map style itself is written as rules which define its visual appearance using the Mapbox GL Style Specification. It specifies:
 
@@ -42,12 +41,12 @@ The map style itself is written as rules which define its visual appearance usin
 * What order to draw the data in
 * How to style the data when drawing it
 
-Don't worry you don't have to touch a line of code. Mapbox Studio's style editor provides the
-user interface where you can define your map style. Behind the scenes, Studio creates this
+Mapbox Studio's style editor provides the user interface where you can define your map style. Behind the scenes, Studio creates this
 file the style.json and hosts it on the Mapbox Styles API when published. This style is then accessible via endpoint to add to your mobile or web app.
 
+Here we will make our own style.json. 
 
-Laten we eens goed kijken naar [mijn_stijl.json](mijn_stijl.json). Een stijl bestand bestaat uit de volgende bron gegevens: 
+This is the basics of a style.json:  
 
 ```js
 {
@@ -75,7 +74,7 @@ For now we start with 1 source, namely our vector tiles that are hosted by PDOK:
 },
 ```
 
-### Layers
+## Layers
 
 Next we can create layers, accordingly on what layers are available in the vector data. The first layer is a background layer with the background fill color white. Then we call a `admin` layer which is available in the vector tiles. We apply a filter to the layer in order to get only the province boundaries. 
 
@@ -125,71 +124,10 @@ We can go on and on with adding layers. Have a look at http://geodata.nationaalg
 
 Of kijk bij de documentatie over hoe de tegel set in elkaar zit.https://github.com/PDOK/vectortiles-bgt-brt 
 
-## Gemeenten en aardbevingen als GeoJSON source
+## Glyphs & Fonts
 
-We can add multiple sources to our style spec. Let's add our points. 
+In order to add labels we need a font. Fonts have also to be converted to `pbf`, in order to render them with WebGL, these are called Glyphs. Mapbox provides some fonts glyphs but then you need the Mapbox token again.
 
-```json
-"aardbeving_points":{
-    "type": "geojson",
-    "data": "../cursusdata/aardbevingen_NL.geojson"
-}
-```
-:arrow_forward: Voeg de bron toe aan `mijn_stijl.json` 
-
-And define a point layer:
-
-```
-{
-    "id": "aardbeving",
-    "type": "circle",
-    "source": "aardbeving_points",
-    "maxzoom": 22,
-    "minzoom": 0,
-    "paint":{
-        "circle-radius": 5,
-        "circle-color":{
-            "type": "categorical",
-            "property": "TYPE",
-            "stops":[
-                ["ind", "#f3ec9c"],
-                ["tec", "#F5CB5B"]
-            ]
-        }
-    }
-}
-```
-:arrow_forward: Voeg de data voor de punten en gemeenten toe aan `mijn_stijl.json` Als `source` en als `layer` !!
-
-:no_entry_sign: [Solution](extra/03_mystyle.json)
-
-## Gemeenten en aardbevingen als Vector tile set! 
-
-Je merkt dat de geojson nog een beetje traag is.. 
-
-Wij hebben voor jullie de gemeenten en aardbevingen klaar gezet als Vector Tiles.
-Dit is de URL:
-
-    https://vt1.maps.geocoders.nl/gmd/{z}/{x}/{y}.pbf
-
-:arrow_forward: Kijk eens of je de geojson bron kan vervangen met de vector tile bron! Vergeet ook niet je `layer` aan te passen als dit nodig is!
-
-De vector tile set bevat de volgende lagen:
-
-* `gemeenten` (polygonen)
-* `aardbevingen_point` (punten)
-* `aardbevingen_buffer`  (polygonen)
-
-:no_entry_sign: [ Solution](extra/04_mystyle.json)
-
-# Fonts, Extrusions en interactie! 
-
-Nu de gave dingen! 
-
-
-## Fonts
-
-In order to add labels we need a font. Fonts have also to be converted to `pbf`, in order to render them with WebGL. Mapbox provides some fonts but then you need the Mapbox token again.
 We add the `glyphs` reference at the top of our style specification. 
 
 
@@ -256,11 +194,21 @@ Then `"text-font":"["Open Sans Regular"]` gets the Open Sans font which is avail
 
 `"text-size"` and `"text-color"` are also very important! 
 
-:arrow_forward: Voeg labels toe aan je kaart! We gebruiken de PDOK bron hiervoor. https://github.com/PDOK/vectortiles-bgt-brt kan je vinden in welke laag de labels zitten.
+:arrow_forward: Add labels to your map! We gebruiken de PDOK bron hiervoor. https://github.com/PDOK/vectortiles-bgt-brt kan je vinden in welke laag de labels zitten.
 
-<!-- :no_entry_sign: [Solution](extra/05_mystyle.json) -->
+## Sprites & Icons
 
-##  Extrusion
+Your style also requires image sprites used for patterns and icons.
+
+    "sprite": "http://openmaptiles.org/sprites/"
+
+In order to create your own sprites and self-host them via HTTP, you need to use the spritezero-cli. See the advanced [[Sprite]] tutorial to make them yourself. 
+
+
+
+##  Fill-Extrusion
+
+Do you want this cool 3D effect? This is called `fill-extrusion`.
 
 A fill-extrusion is only possible on polygons! Therefore our points have to be pre-processed to make it into polygons. This is allready done for you with Qgis buffers. 
 
@@ -296,7 +244,8 @@ The type of layer is `fill-extrusion`:
 
 :no_entry_sign: [ Solution](extra/06_mystyle.json)
 
-## Interactie
+## Interaction
+
 Het leuke van zelf een kaart ontwikkelen is dat we de hele applicatie kunnen uitbouwen met JavaScript. Dit geeft je heel veel vrijheid met de interactiviteit. Je kan ook andere libraries gebruiken zoals D3.js en deze samen combineren. Denk aan grafieken, pop-ups, interactieve side panels, scroll stories etc. 
 
 Laten we een simpele muis actie toevoegen met Javascript
@@ -314,9 +263,8 @@ Laten we een simpele muis actie toevoegen met Javascript
     });
 ```
 
-:arrow_forward: Voeg dit toe in `basemap.html` tussen de ` <script> </script> ` tags, na het maken van het `map` object. 
+:arrow_forward: Add this code to your `main.js` JavaScript file.
 
-<!-- :no_entry_sign: [Solution html](extra/07_interactie.html) -->
 
 In Stijl bestand een laag toevoegen. De laag heeft een leeg filter. Dus het laat niets zien. totdat de javascript het filter aanpast op een muis beweging! 
 
@@ -335,10 +283,31 @@ In Stijl bestand een laag toevoegen. De laag heeft een leeg filter. Dus het laat
 },
 ```
 
-:arrow_forward: Voeg dit toe in `mijnstijl.json` 
+:arrow_forward: Voeg dit toe in `style.json` 
 
-:no_entry_sign: [Solution json](extra/07_mystyle.json)
+## More JavaScript options
 
+#### Get feature information in pop-up
+
+```js
+    // Get polygon infromation
+    map.on('click', 'layer-name', function (e) {
+    new mapboxgl.Popup()
+        .setLngLat(e.lngLat)
+        .setHTML(e.features[0].properties.height + ' meter')
+        .addTo(map);
+    });
+```
+#### check for WebGL support
+
+Do you want a pop-up when someone opens you application and does not have WebGL support? Add the following code to your JavaSript file:
+
+```js
+    // Check for Mapbox gl support:
+    if (!mapboxgl.supported()) {
+        alert('Your browser does not support Mapbox GL');
+    };
+```
 
 ## Some styling tips.
 

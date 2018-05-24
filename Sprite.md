@@ -5,6 +5,8 @@ https://github.com/mapbox/spritezero-cli
 
 ## Installation
 
+    npm install -g spritezero-cli
+
     npm install -g @mapbox/spritezero-cli
 
 ## Usage
