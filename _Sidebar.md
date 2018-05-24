@@ -5,6 +5,7 @@
 
 1. [[Mapbox studio]]
 2. [[MapboxGL.js]]
+3. [[MapboxGL.js Style json]]
 3. [[Hosting on Github]]
 
 
