@@ -81,7 +81,7 @@ Now we will add the JavaScrip Library MapboxGL.js.
 <link href='https://api.tiles.mapbox.com/mapbox-gl-js/v0.45.0/mapbox-gl.css' rel='stylesheet' />
 ```
 
-:arrow_forward: Include the JavaScript and CSS files in the <head> of your HTML file.
+:arrow_forward: Include the JavaScript and CSS files in the `<head>` of your HTML file.
 
 ### JavaScript 
 
@@ -89,7 +89,7 @@ The last thing we need is add is a JavaScript file for our own custom JavaScript
 
 :arrow_forward: Make a new file and save the file in `yourDirectory` and call the file `main.js`.
 
-:arrow_forward: Now include the <script> in the <body> of your HTML file. 
+:arrow_forward: Now include the `<script>` in the `<body>` of your HTML file. 
 
 Your HTML file should look like this:
 
@@ -132,18 +132,15 @@ var map = new mapboxgl.Map({
 });
 ```
 
-:arrow_forward: Use your own Mapbox Access token. You can find this when you log in to your own Mapbox account. 
+:arrow_forward: Copy this code into your `main.js` file and save it. 
 
+:arrow_forward: Use your own Mapbox Access token. You can find this when you log in to your own Mapbox account. 
 
 :information_source: `new mapboxgl.Map({...});` creates a mapbox GL map! 
 
-:information_source: `container: "map-container"` places the map in our `<div id="map-container">` object from the HTML file. 
+:information_source: `container: "map"` places the map in our `<div id="map">` object from the HTML file. 
 
 :information_source: `style: 'mapbox://styles/mapbox/streets-v9'` is the mapbox url for the tiles, style, fonts and Glyphs! . 
-
-:information_source: `hash: true` puts the #location in the URL of our map. With `/zoom/lat/long/angle`. See what happens to the URL of your map when you pan around. 
-
-:information_source: `zoom`,`pitch` , `bearing` and `center` set the starting position of our map when opening it the first time. Now pointing to Amsterdam. 
 
 
 A default Mapbox style contains all the elements we need for a map:
@@ -154,14 +151,29 @@ A default Mapbox style contains all the elements we need for a map:
 
 ![](img/tiles_styles_sprites_glyphs.png)
 
-## Je eigen stijl gebruiken! 
+:information_source: `hash: true` puts the #location in the URL of our map. With `/zoom/lat/long/angle`. See what happens to the URL of your map when you pan around. 
 
-In de vorige stap hebben we bij Mapbox studio ook een eigen stijl gecreerd. Deze gaan we nu bebruiken ipv de standaard mapbox stijl. 
+:information_source: `zoom`,`pitch` , `bearing` and `center` set the starting position of our map when opening it the first time. Now pointing to Amsterdam. 
 
-:arrow_forward: Vervang de `style:` url met de url die Mapbox Studio je geeft bij je aangemaakte stijl. 
+
+:arrow_forward: Refresh the file in your browser and you will see your map!
+
+Something like this:
+
+![](1_mapboxgl_basic_style.png)
+
+## Use your Mapbox studio hosted style!
+
+In step 1 [[Mapbox Studio]] we created our own styled map. We can also use this instead of the standard supplied Mapbox styles. 
+
+:arrow_forward: Replace the style url with your own style url. 
+
+You can find this url on your Mapbox account under `Share, develop & use` . 
+
+![](img/share.png)
 
 ```js
- mapboxgl.accessToken = 'yourowntoken';
+ mapboxgl.accessToken = '<YourAccess token>';
     var map = new mapboxgl.Map({
         container: 'map-container',
         style: 'mapbox://styles/nieneb/cjg3h8yp80oi82rldxukpu0oi',
