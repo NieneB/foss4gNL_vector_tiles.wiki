@@ -1,40 +1,139 @@
-# Zelf een standaard kaart maken met MapboxGL.js
-
-:arrow_forward: Open het bestand [basemap.html](basemap.html) 2 keer! 1 keer in de browser, en 1 keer in je tekst editor.
+# Making a map with HTML and JavaScript
 
 We will start with the most basic form of using MapboxGL.js using their already provided styles. In order to use the default styles and data we need a Mapbox token. Later on we will use MapboxGL.js without this token, because we will use our own data and styles! 
 
+:arrow_right: If you are not that comfortable with HTML, CSS and JavaScript yet, this **[[Making a web page ]]** tutorial will help you along!
 
-De kaart doet het nog niet, want je moet een access token gebruiken om gebruik te maken van de Mapbox services:
+:arrow_right: If you already know some HTML, CSS and JavaScript, you can start immediately with this tutorial and read through the HTML explanations. 
 
-:arrow_forward: Gebruik je eigen access token!  
+:arrow_right: Feel real confident? Just skip [[Setting up the basics]] and go to [[Setting up mapboxGL.js]]
 
-Vervang `mapboxgl.accessToken = 'yourowntoken';` met de token die je van Mapbox studio hebt gekregen in de vorige stap. 
+## Setting up the basics 
 
+### HTML 
 
-A default Mapbox style contains all the elements we need for a map:
+:arrow_forward: Open your text editor.
 
-- Vector Tiles
-- Styling information
-- Fonts, Sprites and Glyphs
+:arrow_forward: Create an empty file to make your basic HTML page. Copy the following into your file:
 
-![](img/tiles_styles_sprites_glyphs.png)
-
-This is how to initialize a basic map:
-
-```js
-var map = new mapboxgl.Map({
-        container: 'map-container',
-        style: 'mapbox://styles/mapbox/streets-v9',
-        hash: true,
-        zoom: 11,
-        pitch: 60,
-        bearing: 62.4,
-        center: [ 4.8, 52.4]
-    });
+``` html
+<!DOCTYPE html>
+  <html>
+    <head>
+      <title> My title </title>
+    </head>
+  <body>
+    <H1>Example</H1>
+  </body>
+</html>
 ```
 
-### De uitleg:
+:arrow_forward: Save the file in `yourDirectory` and call the file `index.html`.
+
+:arrow_forward: Change the title to “My first MapoxGL map".
+
+:arrow_forward: Place a `<div>` in the `<body>` 
+
+
+``` html
+<div id="map"></div>
+```
+
+The `<div>` is a kind of frame where our map will come! This frame does not contain anything yet. We will have to give it some dimensions in order to show content. We will specify the width and height with CSS, so the `<div>` can be seen. Later, we will give content to the `<div>` with JavaScript. To be able to do that, we will need its **id** to be able to reference it.
+
+### CSS 
+
+:arrow_forward: Open a new file and save this as `main.css` in `yourDirectory`.
+
+With CSS we will style our `<div>` object. In the `main.css` we will reference to the `<div>` with a "#map" selector which indicates a object with the `id="map"` in the HTML. Now set the rule height(and optional width). 
+
+:arrow_forward: Copy this into your CSS file:
+
+``` css
+#map { 
+  height: 500px; 
+  width:100%;
+} 
+```
+
+:arrow_forward: Change the amount of pixels and/or percentage to the map size you prefer.
+
+To link our CSS file with our HTML objects we will have to put a link in our HTML file. 
+
+:arrow_forward: Go back to your index.html file and put the link to your CSS file in the `<head>`.
+
+
+``` html
+<link rel="stylesheet" href="main.css"/>
+```
+
+### JavaScript Libraries
+
+Now we will add the JavaScrip Library MapboxGL.js.
+
+:arrow_forward: Go to https://www.mapbox.com/mapbox-gl-js/api/.
+
+:arrow_forward: Scroll down and copy the link of the newest MapboxGL library release:
+
+
+``` html
+<script src='https://api.tiles.mapbox.com/mapbox-gl-js/v0.45.0/mapbox-gl.js'></script>
+<link href='https://api.tiles.mapbox.com/mapbox-gl-js/v0.45.0/mapbox-gl.css' rel='stylesheet' />
+```
+
+:arrow_forward: Include the JavaScript and CSS files in the <head> of your HTML file.
+
+### JavaScript 
+
+The last thing we need is add is a JavaScript file for our own custom JavaScript. 
+
+:arrow_forward: Make a new file and save the file in `yourDirectory` and call the file `main.js`.
+
+:arrow_forward: Now include the <script> in the <body> of your HTML file. 
+
+Your HTML file should look like this:
+
+``` html
+<!doctype html>
+<html>
+  <head>
+    <title>My first MapboxGL map</title>  
+    <script src='https://api.tiles.mapbox.com/mapbox-gl-js/v0.45.0/mapbox-gl.js'></script>
+    <link href='https://api.tiles.mapbox.com/mapbox-gl-js/v0.45.0/mapbox-gl.css' rel='stylesheet'/>
+    <link rel="stylesheet" href="main.css"/>
+  </head>
+  <body>
+    <H1>example</H1>
+    <div id="map"></div>
+    <script src="main.js"></script>
+  </body>
+</html>
+```
+
+:arrow_forward: Now open the HTML file in your browser.
+
+You will only see a title. This is correct. We still have to set up our map. 
+
+## Setting up MapboxGL.js
+
+In the JavaScript file we need to define our map. 
+
+```js
+mapboxgl.accessToken = '<YourAccess token>';
+
+var map = new mapboxgl.Map({
+    container: 'map',
+    style: 'mapbox://styles/mapbox/streets-v9',
+    hash: true,
+    zoom: 11,
+    pitch: 60,
+    bearing: 62.4,
+    center: [ 4.8, 52.4]
+});
+```
+
+:arrow_forward: Use your own Mapbox Access token. You can find this when you log in to your own Mapbox account. 
+
 
 :information_source: `new mapboxgl.Map({...});` creates a mapbox GL map! 
 
@@ -45,6 +144,15 @@ var map = new mapboxgl.Map({
 :information_source: `hash: true` puts the #location in the URL of our map. With `/zoom/lat/long/angle`. See what happens to the URL of your map when you pan around. 
 
 :information_source: `zoom`,`pitch` , `bearing` and `center` set the starting position of our map when opening it the first time. Now pointing to Amsterdam. 
+
+
+A default Mapbox style contains all the elements we need for a map:
+
+- Vector Tiles
+- Styling information
+- Fonts, Sprites and Glyphs
+
+![](img/tiles_styles_sprites_glyphs.png)
 
 ## Je eigen stijl gebruiken! 
 

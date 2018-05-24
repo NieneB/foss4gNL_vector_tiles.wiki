@@ -71,7 +71,7 @@ Mapbox geeft je hier verschillende opties om je stijl verder te gebruiken. Zo kr
 
 Mijn url:
 
-    https://api.mapbox.com/styles/v1/nieneb/cjg3h8yp80oi82rldxukpu0oi.html?fresh=true&title=true&access_token=pk.eyJ1IjoibmllbmViIiwiYSI6IlR6NWEzdmMifQ.dRVGdAluvTb9EIXVBREbzw#7.5/52.885332/6.282427/2
+    https://api.mapbox.com/styles/v1/nieneb/cjg3h8yp80oi82rldxukpu0oi.html?fresh=true&title=true&access_token=<AccesToken>#7.5/52.885332/6.282427/2
 
 
 Bij `Develop with this style` krijg je lijnen code die we ook gaan gebruiken met Mapbox-GL.js library.  
@@ -80,4 +80,4 @@ In de volgende stap gaan we een basis web pagina met kaart maken. Laten we dus b
  
 ![](img/mapboxgljs.png)
 
-:arrow_forward: We gaan naar stap 2!
+:arrow_right: We gaan naar stap 2 [[MapboxGL.js]]! 

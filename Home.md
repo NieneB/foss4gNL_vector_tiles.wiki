@@ -1,12 +1,6 @@
 # Welcome to the foss4gNL vector tiles workshop wiki!
 
 
-## Start Here
-
-Download all the workshop materials:
-
-https://github.com/NieneB/foss4gNL_vector_tiles/archive/master.zip
-
 ## Beginners
 
 You need your laptop with:
@@ -24,14 +18,18 @@ You need your laptop with:
 You need your laptop with:
 
 * everything from the beginners course
-* Docker
-* npm
+* `Docker`
+* `npm`
 
 
 ## How does this tutorial work?
-Just follow the links. At the bottom of each step is the link to the next step.
 
-:arrow_right: Takes you to the next step
+
+Just follow the links or the sidebar. At the bottom of each step is the link to the next step.
+
+:fast_forward: Takes you to the next step
+
+In the tutorials you will see:
 
 :arrow_forward: This are the things that you should do, execute, get working! Hands on! 
 
@@ -49,6 +47,32 @@ Some background information, extra information or debug tips are shown in grey :
 > or
 > Some extra explanation
 
-So:
+:link: Interesting Links
 
-:arrow_right: **Start with step one: [[Getting the code]]**
+
+## Preparation
+
+On your computer create a directory for yourself, where we can work in today. For example:
+
+	/home/niene/Documents/MyVectorTileMap
+
+In these directories we save everything we make and download today. During this workshop it is referred to as `yourDirectory`.
+
+
+:arrow_forward: First things first, download the workshop materials and put them in `yourDirectory`
+
+:link: https://github.com/NieneB/foss4gNL_vector_tiles/archive/master.zip
+
+Now you will have:
+
+    	/home/niene/Documents/MyVectorTileMap
+            /workshop_materials
+                /data
+                /solutions
+                /1_mapboxgl
+                /2_maboxgl
+                
+Now we can start:
+
+:fast_forward: **Start with step one: [[Mapbox Studio]]**
+:fast_forward: **Start with step one: [[Mapbox Studio]]** 
