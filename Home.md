@@ -71,8 +71,7 @@ Now you will have:
                 /solutions
                 /1_mapboxgl
                 /2_maboxgl
-                
+
 Now we can start:
 
 :fast_forward: **Start with step one: [[Mapbox Studio]]**
-:fast_forward: **Start with step one: [[Mapbox Studio]]** 
