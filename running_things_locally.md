@@ -1,3 +1,7 @@
+
+https://www.mapbox.com/help/cors-errors/
+http://www.pythonforbeginners.com/modules-in-python/how-to-use-simplehttpserver/
+
 ### Running a local server
 
 When developing a website, a web designer needs to be able to see his webpages the same way the end user would. Sometimes simply clicking on and viewing your HTML files in the web browser is enough, but if you want to test dynamic content, you will need to set up a local web server. Doing this is quite simple and can easily be accomplished on Windows, Mac, and Linux. There are many types of web servers available, but we will be using the Python's SimpleHTTPServer as it is very easy to set up.

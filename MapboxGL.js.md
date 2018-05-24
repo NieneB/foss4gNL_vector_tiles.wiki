@@ -210,7 +210,8 @@ Fix your problems!
 
 <!-- :no_entry_sign: [Solution](extra/02_eigen_kaart.html) -->
 
-##  No Access Token! 
+
+## Making our own `style.json`
 
 De stijl link `style: 'mapbox://styles/nieneb/cjg3h8yp80oi82rldxukpu0oi',` bevat alles wat nodig is om vector tiles te laten zien:
 
@@ -221,12 +222,9 @@ De stijl link `style: 'mapbox://styles/nieneb/cjg3h8yp80oi82rldxukpu0oi',` bevat
 Als we dit alles door Mapbox laten hosten moeten we een access token gebruiken. 
 Maar .. We kunnen dit alles ook zelf maken! 
 
-## Making our own `style.json`
-
 Kijk eens naar [mijn_stijl.json](mijn_stijl.json) in je tekst editor. Dit is een stijl bestand met extensie `.json`. 
 
 The style definition is most commonly supplied in a `JSON` format. Mapbox provides good documentation on the [style specifications](https://www.mapbox.com/mapbox-gl-js/style-spec/)
-
 
 Alles wat we moeten doen in onze Javascript code waar we de kaart maken is het stijl bestand toevoegen! De acces token kunnen we nu weghalen. 
 
@@ -234,7 +232,7 @@ De code voor de kaart wordt nu:
 
 ```js
 var map = new mapboxgl.Map({
-        container: 'map-container',
+        container: 'map',
         style: 'style.json',
         hash: true,
         zoom: 11,
@@ -246,9 +244,20 @@ var map = new mapboxgl.Map({
 
 :arrow_forward: Verander de code in [basemap.html](basemap.html) zodat je het stijl bestand gebruikt ipv een stijl url, en verwijder de lijn met de access token. 
 
-:no_entry_sign: [Solution](extra/03_eigen_stijl.html)
+<!-- :no_entry_sign: [Solution](extra/03_eigen_stijl.html) -->
 
 ## Het Stijl bestand.
+
+The map style itself is written as rules which define its visual appearance using the Mapbox GL Style Specification. It specifies:
+
+* What data to draw
+* What order to draw the data in
+* How to style the data when drawing it
+
+Don't worry you don't have to touch a line of code. Mapbox Studio's style editor provides the
+user interface where you can define your map style. Behind the scenes, Studio creates this
+file the style.json and hosts it on the Mapbox Styles API when published. This style is then accessible via endpoint to add to your mobile or web app.
+
 
 Laten we eens goed kijken naar [mijn_stijl.json](mijn_stijl.json). Een stijl bestand bestaat uit de volgende bron gegevens: 
 
@@ -417,7 +426,7 @@ If you do not want to depend on the Mapbox token we can use free providers or ma
 
     "glyphs": "http://fonts.openmaptiles.org/{fontstack}/{range}.pbf",
 
-Making a font `pbf` range ourself is also possible: https://github.com/mapbox/fontmachine
+In the advanced tutorial [[Glyphs]] you can learn how to transform you own font to pbf range. 
 
 Now we can add a label layer of type `symbol` :
 
@@ -461,7 +470,7 @@ Then `"text-font":"["Open Sans Regular"]` gets the Open Sans font which is avail
 
 :arrow_forward: Voeg labels toe aan je kaart! We gebruiken de PDOK bron hiervoor. https://github.com/PDOK/vectortiles-bgt-brt kan je vinden in welke laag de labels zitten.
 
-:no_entry_sign: [Solution](extra/05_mystyle.json)
+<!-- :no_entry_sign: [Solution](extra/05_mystyle.json) -->
 
 ##  Extrusion
 
@@ -519,7 +528,7 @@ Laten we een simpele muis actie toevoegen met Javascript
 
 :arrow_forward: Voeg dit toe in `basemap.html` tussen de ` <script> </script> ` tags, na het maken van het `map` object. 
 
-:no_entry_sign: [Solution html](extra/07_interactie.html)
+<!-- :no_entry_sign: [Solution html](extra/07_interactie.html) -->
 
 In Stijl bestand een laag toevoegen. De laag heeft een leeg filter. Dus het laat niets zien. totdat de javascript het filter aanpast op een muis beweging! 
 
@@ -542,7 +551,16 @@ In Stijl bestand een laag toevoegen. De laag heeft een leeg filter. Dus het laat
 
 :no_entry_sign: [Solution json](extra/07_mystyle.json)
 
-## Maak een mooie kaart!
+
+## Some styling tips.
+
+* The order of the layers in your `style.json` is the order of drawing. So first defined layer, "background", is drawn first, the next layer is drawn on top, etc. 
+* The labels placing priority is also dependend on the layer order. Layers at the top have less drawing priority, layers at the bottom of the file have more drawing priority!  
+* Is your map slow? Check out :link: [Improve the performance of your MapboxGL map](https://www.mapbox.com/help/mapbox-gl-js-performance/)
+* Using a lot a fill-extrusions will also make your map slow. 
+
+
+## Make a beautifull map visualisation
 
 Verander de map settings zodat je een mooi beeld krijgt.
 Werk aan de kleuren, de extrusion.
@@ -556,3 +574,65 @@ En gebruik de Mapbox Style Spec!!
 https://www.mapbox.com/mapbox-gl-js/style-spec/ 
 
 er staan ook veel voorbeelden. https://www.mapbox.com/mapbox-gl-js/example/simple-map/
+
+Think about 
+
+* Color
+* Typography
+* Icons
+* Texture
+
+
+But also about:
+
+* Hierarchy
+* Scale 
+* Density
+* Zoom levels
+
+
+HAve a look at :link: https://www.mapbox.com/resources/guide-to-map-design-part-1.pdf
+
+## sources to use 
+
+### Tiles
+
+[PDOK](https://github.com/PDOK/vectortiles-bgt-brt) BGT and BRT data
+
+    http://geodata.nationaalgeoregister.nl/beta/topotiles/{z}/{x}/{y}.pbf
+
+[Maptiler]()
+
+    https://maps.tilehosting.com/data/v3.json?key=personalkey
+    https://maps.tilehosting.com/data/v3/{z}/{x}/{y}.pbf?key=personalkey"
+
+[Mapzen](https://mapzen.com/projects/vector-tiles/)
+
+    http://tile.mapzen.com/mapzen/vector/v1/{layers}/{z}/{x}/{y}.{format}?api_key={api_key}
+
+
+### Fonts (Glyphs)
+
+[Mapbox Fonts]()
+
+    "glyphs": "mapbox://fonts/openmaptiles/{fontstack}/{range}.pbf",
+
+[Open map tiles Glyphs](https://github.com/openmaptiles/fonts)
+
+    "glyphs": "http://fonts.openmaptiles.org/{fontstack}/{range}.pbf",
+
+    "glyphs" : "https://free.tilehosting.com/fonts/{fontstack}/{range}.pbf?key={key}"
+
+[Maptiler](https://cloud.maptiler.com/maps/basic/)
+
+    "glyphs" : "https://maps.tilehosting.com/fonts/{fontstack}/{range}.pbf.pict?key=ownkey"
+
+### Sprites
+
+[Openmaptiles](https://github.com/openmaptiles/klokantech-basic-gl-style)
+
+    "sprite": "https://openmaptiles.github.io/klokantech-basic-gl-style/sprite"
+
+[Maptiler](https://cloud.maptiler.com/maps/basic/)
+
+    "sprite": "https://maps.tilehosting.com/styles/basic/sprite"
