@@ -160,7 +160,7 @@ A default Mapbox style contains all the elements we need for a map:
 
 Something like this:
 
-![](1_mapboxgl_basic_style.png)
+![](img/1_mapboxgl_basic_style.png)
 
 ## Use your Mapbox studio hosted style!
 
@@ -188,13 +188,13 @@ You can find this url on your Mapbox account under `Share, develop & use` .
 :arrow_forward: Refresh je browser en zie je eigen kaart! 
 
 
-## Problemen?
+### Problems?
 
-Gebruik de  Web console.
+Use the Web Console. 
 
-:arrow_forward: In your browser when you opened your html
+:arrow_forward: In your browser when you opened your HTML page click with your right mouse button, choose : Inspect Element 
 
-:arrow_forward: Click with your right mouse button, choose : Inspect Element :arrow_forward: Or Press F12
+:arrow_forward: Or Press F12
 
 The `web inspector` shows you the content of your page and the current state of the DOM. DOM stands for Document Object Model and refers to the hierarchical structure of HTML. Web browsers parse the DOM in order to make sense of a page’s content.
 
@@ -208,9 +208,9 @@ The `Console` logs any errors or comments!
 
 Fix your problems! 
 
-:no_entry_sign: [Solution](extra/02_eigen_kaart.html)
+<!-- :no_entry_sign: [Solution](extra/02_eigen_kaart.html) -->
 
-# Los van Mapbox Studio Tokens! 
+##  No Access Token! 
 
 De stijl link `style: 'mapbox://styles/nieneb/cjg3h8yp80oi82rldxukpu0oi',` bevat alles wat nodig is om vector tiles te laten zien:
 
@@ -221,8 +221,7 @@ De stijl link `style: 'mapbox://styles/nieneb/cjg3h8yp80oi82rldxukpu0oi',` bevat
 Als we dit alles door Mapbox laten hosten moeten we een access token gebruiken. 
 Maar .. We kunnen dit alles ook zelf maken! 
 
-
-## Een stijl bestand maken.
+## Making our own `style.json`
 
 Kijk eens naar [mijn_stijl.json](mijn_stijl.json) in je tekst editor. Dit is een stijl bestand met extensie `.json`. 
 
@@ -236,7 +235,7 @@ De code voor de kaart wordt nu:
 ```js
 var map = new mapboxgl.Map({
         container: 'map-container',
-        style: 'mijn_stijl.json',
+        style: 'style.json',
         hash: true,
         zoom: 11,
         pitch: 60,
