@@ -1,4 +1,4 @@
-    # NL-Extract to Vector Tiles with T-Rex in Docker
+# NL-Extract to Vector Tiles with T-Rex in Docker
 
 This tutorial is based on a small survey to make vector tiles from NLExtract data. See the official documentation (in Dutch): https://github.com/nlextract/NLExtract/wiki/Vectortiles
 

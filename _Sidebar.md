@@ -12,6 +12,7 @@
 
 1. [[OpenMapTiles]]
 2. [[Tegola]]
+3. [[T-rex]]
 3. [[Glyphs]]
 4. [[Sprites]]
 
