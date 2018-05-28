@@ -47,7 +47,7 @@ Some background information, extra information or debug tips are shown in grey :
 > or
 > Some extra explanation
 
-:link: Interesting Links
+:link: Some additional reading materials or interesting Links. 
 
 
 ## Preparation
@@ -56,21 +56,23 @@ On your computer create a directory for yourself, where we can work in today. Fo
 
 	/home/niene/Documents/MyVectorTileMap
 
-In these directories we save everything we make and download today. During this workshop it is referred to as `yourDirectory`.
+In these directories we save everything we make and download today. During this workshop it is referred to as :open_file_folder:`yourDirectory`.
 
 
-:arrow_forward: First things first, download the workshop materials and put them in `yourDirectory`
+:arrow_forward: First things first, download the workshop materials and put them in :open_file_folder:`yourDirectory`
 
 :link: https://github.com/NieneB/foss4gNL_vector_tiles/archive/master.zip
 
 Now you will have:
 
-    	/home/niene/Documents/MyVectorTileMap
-            /workshop_materials
-                /data
-                /solutions
-                /1_mapboxgl
-                /2_maboxgl
+```
+/home/niene/Documents/MyVectorTileMap
+    /workshop_materials
+        /data
+        /solutions
+        /1_mapboxgl
+            /2_maboxgl
+```
 
 Now we can start:
 
