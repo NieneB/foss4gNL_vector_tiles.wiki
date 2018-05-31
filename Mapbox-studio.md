@@ -9,9 +9,9 @@ Let's start with Mapbox Studio. Just for 10 minutes.
 
 :arrow_forward: Go to  [https://www.mapbox.com/studio/](https://www.mapbox.com/studio/) and make yourself a Mapbox account.
 
-Need help? :link: [https://www.mapbox.com/help/studio-manual/](https://www.mapbox.com/help/studio-manual/)
-
 Now you have yourself a Mapbox Access Token. 
+
+:link: Need help?  [https://www.mapbox.com/help/studio-manual/](https://www.mapbox.com/help/studio-manual/)
 
 ## Datasets & Tilesets
 We will start with uploading our own data.
@@ -28,7 +28,7 @@ You will see a overview of the dataset we just created:
 
 ![](img/details.png)
 
-The details show the layers and attributes available in your tileset. 
+The details show the attributes available in your tileset. 
 
 ![](img/layer_details.png)
 
@@ -51,43 +51,45 @@ I choose an empty style:
 
 ![](img/new_style.png)
 
-:arrow_forward: Add your layers to the map. 1 for the municipalities and 1 for the earthquakes. 
+:arrow_forward: Add your Tilesets to the map. 1 for the municipalities and 1 for the earthquakes. 
 
-Let op, de geometrien van de gemeenten zijn polygonen, de aardbevingen zijn punten. Geef ze een kleurtjes. 
+Note, the geometries of the municipalites are polygons, the earthquakes are points. Give them some color too. 
 
-:arrow_forward: Zet je positie op Nederland! Anders zien we niks!
+:arrow_forward: Change the map view to the Netherlands. 
 
 ![](img/map_position.png)
 
-:arrow_forward: Maak nu je eigen mooie stijl. (5 min)
+:arrow_forward: Spend some minutes on creating a nice style.
 
-Voeg wat meer OSM lagen toe. 
-Voeg labels toe. 
+You can add some OSM layers, labels. Just explore the posibilities of Mapbox Studio. 
 
-Speel even met de opties in Mapbox Studio maar we gaan hier niet te veel mee doen.
+## Terms
+
+A *Tileset* is the same as *Vector Tile* source. Here we created a Vector Tile set with just 1 data layer. Later we will use Vector Tile Sets which contain multiple layers, like roads, landuse, water. These *Data Layers* in the Vector Tiles contain geometries and attributes.  
+A *Style Layer* is a layer that is visualized on your map. We can style data layers multiple times. So one Data Layer can create multiple Style Layers. Like road_fill, road 
 
 ## Publish! Share Develop use
 
-Als je de stijl af hebt kun je er vanalles mee doen! 
-Het makkelijkste is om de stijl te publiceren. 
+When you finish your style we can move on to the next step, to actually publish your map! 
 
-:arrow_forward: Ga nu naar `Styles` en dan naar het `Menu` van de stijl die je wilt gebruiken. klik op > `Share, develop & use` . 
+:arrow_forward: Go to the `Styles` tab and then click on the `Menu` of the style you want to publish. 
+:arrow_forward: Click on  > `Share, develop & use` . 
 
 ![](img/share.png)
 
-Mapbox geeft je hier verschillende opties om je stijl verder te gebruiken. Zo krijg je bij `Share` een werkende Url zodat je jouw kaart met iedereen kan delen!
+Here are all the options to publish and develop your map further. 
 
-:arrow_forward: Kopieeer en plak deze Url in je browser. 
+The section `Share` gives you a url with a full working map. All hosted by Mapbox. 
 
-Mijn url:
+:arrow_forward: Open the Share Url in your browser. 
+
+My map url:
 
     https://api.mapbox.com/styles/v1/nieneb/cjg3h8yp80oi82rldxukpu0oi.html?fresh=true&title=true&access_token=<AccesToken>#7.5/52.885332/6.282427/2
 
 
-Bij `Develop with this style` krijg je lijnen code die we ook gaan gebruiken met Mapbox-GL.js library.  
-
-In de volgende stap gaan we een basis web pagina met kaart maken. Laten we dus beginnen met onze eigen applicatie te bouwen!
+At the section `Develop with this style`  there are lines of code which we will be using in the next step; Mapbox-GL.js library.  
  
 ![](img/mapboxgljs.png)
 
-:arrow_right: We gaan naar stap 2 [[MapboxGL.js]]! 
+:arrow_right: Let's go to step 2 [[MapboxGL.js]]! 
