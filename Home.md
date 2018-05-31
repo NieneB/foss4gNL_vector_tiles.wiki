@@ -4,8 +4,9 @@
 
 You need to know a little about: HTML, CSS & JS. 
 
-:Link: If you are not that comfortable with HTML, CSS and JavaScript yet, this **[[Making a web page ]]** tutorial will help you along!
-:Link: Or do some online courses like the ones on [Code Academy](https://www.codecademy.com/)
+:link: If you are not that comfortable with HTML, CSS and JavaScript yet, this [Making a Web page](https://github.com/NieneB/Webmapping_for_beginners/wiki/Making-a-web-page) tutorial will help you along!
+
+:link: Or do some online courses like the ones on [Code Academy](https://www.codecademy.com/)
 
 Next you need your laptop with:
 
