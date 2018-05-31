@@ -1,9 +1,13 @@
 # Welcome to the foss4gNL vector tiles workshop wiki!
 
+### Beginners
 
-## Beginners
+You need to know a little about: HTML, CSS & JS. 
 
-You need your laptop with:
+:Link: If you are not that comfortable with HTML, CSS and JavaScript yet, this **[[Making a web page ]]** tutorial will help you along!
+:Link: Or do some online courses like the ones on [Code Academy](https://www.codecademy.com/)
+
+Next you need your laptop with:
 
 * a web browser, like Firefox, Chrome or Safari.
 * a proper text editor, like [Visual Studio Code]() , [SublimeText](http://www.sublimetext.com/) or [Brackets](http://brackets.io/) with [Syntax Highlighting](https://en.wikipedia.org/wiki/Syntax_highlighting).
@@ -13,13 +17,14 @@ You need your laptop with:
 >
 > Syntax highlighting is a feature of text editors that are used for programming, scripting, or mark-up languages, such as HTML. It displays text, especially source code, in different colours and fonts according to the category of terms to make them more visually distinct. Highlighting does not affect the meaning of the text itself; it is intended only for human readers.
 
-## Advanced
+### Advanced
 
 You need your laptop with:
 
 * everything from the beginners course
 * `Docker`
-* `npm`
+* `NodeJS/NPM`
+* *Optional*: your own data in `PostGIS` or as `GeoPackage`
 
 
 ## How does this tutorial work?
@@ -49,10 +54,9 @@ Some background information, extra information or debug tips are shown in grey :
 
 :link: Some additional reading materials or interesting Links. 
 
-
 ## Preparation
 
-On your computer create a directory for yourself, where we can work in today. For example:
+:arrow_forward: On your computer create a directory for yourself, where we can work in today. For example:
 
 	/home/niene/Documents/MyVectorTileMap
 
@@ -74,6 +78,6 @@ Now you will have:
             /2_maboxgl
 ```
 
-Now we can start:
+Let's START! 
 
 :fast_forward: **Start with step one: [[Mapbox Studio]]**
