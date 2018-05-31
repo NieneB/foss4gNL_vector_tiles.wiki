@@ -1,25 +1,34 @@
 # Mapbox studio
 
-Mapbox is dé plek voor vector tiles en gave visualisaties! Maar let op, je moet een account aanmaken en een key gebruiken. Dit is leuk om persoonlijke dingen te maken, maar voor commercieel gebruik moet je gaan betalen. 
+[Mapbox Studio](https://www.mapbox.com/mapbox-studio/) is a good place to start making beautiful cartographic visualisations! 
+You can start using Mapbox Studio for free. But Mapbox Studio is not open source. When hosting a lot of your data on their services or using their service for commercial goals Mapbox has a pricing plan. 
 
-:arrow_forward: Ga naar [https://www.mapbox.com/studio/](https://www.mapbox.com/studio/) en meld je aan!
+:link: A open source alternative to Mapbox Studio is [Maputnik](https://maputnik.github.io/).
 
-Hulp nodig? > [https://www.mapbox.com/help/studio-manual/](https://www.mapbox.com/help/studio-manual/)
+Let's start with Mapbox Studio. Just for 10 minutes.
 
-## Tiles
-:arrow_forward: Ga naar `Tilesets` en voeg `gemeenten2017.geojson` en `aardbevingen.geojson` toe. Je moet alles 2 keer doen.. 
+:arrow_forward: Go to  [https://www.mapbox.com/studio/](https://www.mapbox.com/studio/) and make yourself a Mapbox account.
 
-Mapbox gaat nu je geojson omzetten naar een vector tile set. Het kan even duren. Maar na een paar minuten zie je dat je upload is geslaagd. Laten we kijken!
+Need help? :link: [https://www.mapbox.com/help/studio-manual/](https://www.mapbox.com/help/studio-manual/)
+
+Now you have yourself a Mapbox Access Token. 
+
+## Datasets & Tilesets
+We will start with uploading our own data.
+
+:arrow_forward:Go to `Tilesets` and add the `gemeenten2017.geojson` and `aardbevingen.geojson` data from the workshop materials. You will have to go through the steps twice. 
+
+Mapbox Studio will now create your vector tile set from the GeoJSON. This can take a few minutes. It will show a pop-up when it is done. 
 
 ![](img/notification.png)
 
-:arrow_forward: Klik op je Gemeenten tile set in de lijst. 
+:arrow_forward: When loaded, click on the `gemeenten` set.  
 
-Nu zie je de details van de set die je gecreerd hebt: 
+You will see a overview of the dataset we just created:
 
 ![](img/details.png)
 
-En de details van de laag die in de tegels zit, met de attributen:
+The details show the layers and attributes available in your tileset. 
 
 ![](img/layer_details.png)
 
@@ -31,17 +40,18 @@ En de details van de laag die in de tegels zit, met de attributen:
 
 ## Style
 
-Nu moeten we data nog stylen! 
+Let's style our data. 
 
-:arrow_forward: Ga naar `Styles` en creeer een nieuwe stijl. 
+:arrow_forward: Go to `Styles` and create a new style. Start with a blank one or a already existing one. 
 
-Basseer deze op een lege stijl of een bestaande stijl. In Mapbox Studio is alle Open Street Map data ook beschikbaar. 
+Mapbox Studio provides you with a few ready to go styles to get you started. The data behind this is Open Street Map data.  
 
-Ik heb gekozen voor een lege stijl:
+
+I choose an empty style:
 
 ![](img/new_style.png)
 
-:arrow_forward: Voeg de lagen toe. 1 voor de gemeenten en 1 voor de aardbevingen. 
+:arrow_forward: Add your layers to the map. 1 for the municipalities and 1 for the earthquakes. 
 
 Let op, de geometrien van de gemeenten zijn polygonen, de aardbevingen zijn punten. Geef ze een kleurtjes. 
 
