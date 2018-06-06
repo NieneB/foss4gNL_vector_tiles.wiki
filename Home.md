@@ -53,7 +53,7 @@ Some background information, extra information or debug tips are shown in grey :
 > or
 > Some extra explanation
 
-:link: Some additional reading materials or interesting Links. 
+:link: Some additional reading materials or [interesting Links](https://findtheinvisiblecow.com/). 
 
 ## Preparation
 

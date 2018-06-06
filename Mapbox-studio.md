@@ -73,6 +73,7 @@ A *Style Layer* is a layer that is visualized on your map. We can style data lay
 When you finish your style we can move on to the next step, to actually publish your map! 
 
 :arrow_forward: Go to the `Styles` tab and then click on the `Menu` of the style you want to publish. 
+
 :arrow_forward: Click on  > `Share, develop & use` . 
 
 ![](img/share.png)
@@ -89,7 +90,9 @@ My map url:
 
 
 At the section `Develop with this style`  there are lines of code which we will be using in the next step; Mapbox-GL.js library.  
- 
+So leave this page open for reference in the next steps. 
+
 ![](img/mapboxgljs.png)
+
 
 :arrow_right: Let's go to step 2 [[MapboxGL.js]]! 
