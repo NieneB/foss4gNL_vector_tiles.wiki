@@ -21,6 +21,7 @@
 * [[Troubleshooting]]
 * [Making a Web page](https://github.com/NieneB/Webmapping_for_beginners/wiki/Making-a-web-page)
 * [[Running a local server]]
+* Vector Tiles in [[Qgis]]
 
 
 [[Interesting Links]]
