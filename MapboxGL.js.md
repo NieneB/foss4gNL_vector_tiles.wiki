@@ -2,11 +2,12 @@
 
 We will start with the most basic form of using MapboxGL.js using their already provided styles. In order to use the default styles and data we need a Mapbox token. Later on we will use MapboxGL.js without this token, because we will use our own data and styles! 
 
-:arrow_right: If you are not that comfortable with HTML, CSS and JavaScript yet, this **[[Making a web page ]]** tutorial will help you along!
+
+:link: If you are not that comfortable with HTML, CSS and JavaScript yet, this [Making a Web page](https://github.com/NieneB/Webmapping_for_beginners/wiki/Making-a-web-page) tutorial will help you along!
 
 :arrow_right: If you already know some HTML, CSS and JavaScript, you can start immediately with this tutorial and read through the HTML explanations. 
 
-:arrow_right: Feel real confident? Just skip [[Setting up the basics]] and go to [[Setting up mapboxGL.js]]
+:arrow_right: Feel real confident? Just skip [Setting up the basics](#setting-up-the-basics) and go to [Setting up mapboxGL.js](#setting-up-mapboxgl.js)
 
 ## Setting up the basics 
 
@@ -185,7 +186,7 @@ You can find this url on your Mapbox account under `Share, develop & use` .
     });
 ```
 
-:arrow_forward: Refresh je browser en zie je eigen kaart! 
+:arrow_forward: Refresh your browser and see your own Mapbox Studio Map! 
 
 
 ### Problems?
