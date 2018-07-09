@@ -2,7 +2,7 @@
 
 [Mapbox Studio](https://www.mapbox.com/mapbox-studio/) is a good place to start making beautiful cartographic visualisations! You can start using Mapbox Studio for free. However, as soon as you you intend to host a lot of your data on their servers or to use their service for commercial goals, Mapbox has a fee structure.
 
-:link: A open source alternative to Mapbox Studio is [Maputnik](https://maputnik.github.io/).
+:link: An alternative to Mapbox Studio is [Maputnik](https://maputnik.github.io/).
 
 Let's start with Mapbox Studio. Just for 10 minutes.
 
@@ -44,7 +44,6 @@ Let's style our data.
 :arrow_forward: Go to `Styles` and create a new style. Start with a blank one or a already existing one. 
 
 Mapbox Studio provides you with a few ready to go styles to get you started. The data behind this is Open Street Map data.  
-
 
 I choose an empty style:
 
@@ -92,6 +91,5 @@ At the section `Develop with this style`  there are lines of code which we will 
 So leave this page open for reference in the next steps. 
 
 ![](img/mapboxgljs.png)
-
 
 :arrow_right: Let's go to step 2 [[MapboxGL.js]]! 
