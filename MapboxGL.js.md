@@ -209,6 +209,7 @@ The `Console` logs any errors or comments!
 
 Fix your problems! 
 
-<!-- :no_entry_sign: [Solution](extra/02_eigen_kaart.html) -->
+
+:no_entry_sign: Solution: [HTML](https://github.com/NieneB/foss4gNL_vector_tiles/blob/master/workshop_materials/index.html) [JavaScript](https://github.com/NieneB/foss4gNL_vector_tiles/blob/master/workshop_materials/main.js), [CSS](https://github.com/NieneB/foss4gNL_vector_tiles/blob/master/workshop_materials/main.css)
 
 :arrow_right: Next Setting up our own style with [[MapboxGL.js Style json]]

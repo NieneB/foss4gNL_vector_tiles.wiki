@@ -1,37 +1,20 @@
 # Making our own `style.json`
 
-De stijl link `style: 'mapbox://styles/nieneb/cjg3h8yp80oi82rldxukpu0oi',` bevat alles wat nodig is om vector tiles te laten zien:
+The link `style: 'mapbox://styles/nieneb/cjg3h8yp80oi82rldxukpu0oi',` contains everything what is needed to show the vecotor tile map:
 
-- Een link naar de Vector Tile set
-- De stijl infromatie (welke laag krijgt welke kleur)
-- Links naar Fonts en Glyphs
+- The vector tile source. 
+- The styling information.
+- Fonts and Glyphs
 
-Als we dit alles door Mapbox laten hosten moeten we een access token gebruiken. 
-Maar .. We kunnen dit alles ook zelf maken! 
 
-Kijk eens naar [mijn_stijl.json](mijn_stijl.json) in je tekst editor. Dit is een stijl bestand met extensie `.json`. 
+Mapbox Studio's style editor provides the user interface where you can define your map style. Behind the scenes, Studio creates the style.json and hosts it on the Mapbox Styles API when published. This style is then accessible via endpoint to add to your map.
 
-The style definition is most commonly supplied in a `JSON` format. Mapbox provides good documentation on the [style specifications](https://www.mapbox.com/mapbox-gl-js/style-spec/)
+If we use the Mapbox hosting we need an access token. But we can also generate and host this all ourselves! We can do this by making a `style.json` file. According to the Mapbox [style specifications](https://www.mapbox.com/mapbox-gl-js/style-spec/).
 
-Alles wat we moeten doen in onze Javascript code waar we de kaart maken is het stijl bestand toevoegen! De acces token kunnen we nu weghalen. 
+Here we will make our own style.json. 
 
-De code voor de kaart wordt nu:
 
-```js
-var map = new mapboxgl.Map({
-        container: 'map',
-        style: 'style.json',
-        hash: true,
-        zoom: 11,
-        pitch: 60,
-        bearing: 62.4,
-        center: [ 4.8, 52.4]
-    });
-```
-
-:arrow_forward: Verander de code in [basemap.html](basemap.html) zodat je het stijl bestand gebruikt ipv een stijl url, en verwijder de lijn met de access token. 
-
-<!-- :no_entry_sign: [Solution](extra/03_eigen_stijl.html) -->
+The style definition is most commonly supplied in a `JSON` format. :link: Mapbox provides good documentation on the [style specifications](https://www.mapbox.com/mapbox-gl-js/style-spec/)
 
 ## the style.json
 
@@ -40,11 +23,6 @@ The map style itself is written as rules which define its visual appearance usin
 * What data to draw
 * What order to draw the data in
 * How to style the data when drawing it
-
-Mapbox Studio's style editor provides the user interface where you can define your map style. Behind the scenes, Studio creates this
-file the style.json and hosts it on the Mapbox Styles API when published. This style is then accessible via endpoint to add to your mobile or web app.
-
-Here we will make our own style.json. 
 
 This is the basics of a style.json:  
 
@@ -60,6 +38,25 @@ This is the basics of a style.json:
 ```
 
 The 2 most important for now are the `sources` and the `layers`. The sources tell us where our data is coming from. Vector Tiles or GeoJSON data for example. By setting `layers` we can style every separate layer available in the vector tiles and assigning it colours etc. 
+
+:arrow_forward: Have a look at this file [style.json]() in the text editor. 
+
+In order to use this we need to add the style file to the JavaScript map definition, instead of the mapbox url. We can also remove the access token now. 
+
+```js
+var map = new mapboxgl.Map({
+        container: 'map',
+        style: 'style.json',
+        hash: true,
+        zoom: 11,
+        pitch: 60,
+        bearing: 62.4,
+        center: [ 4.8, 52.4]
+    });
+```
+:arrow_forward: Save the style.json file in :open_file_folder:`yourDirectory`.
+
+:arrow_forward: Change the code in `main.js` so we are using our own style file. Remove the access token. 
 
 ## Sources
 
@@ -120,13 +117,71 @@ There are more options you can give to a layer. For example:
  - maxzoom
 
 
-We can go on and on with adding layers. Have a look at http://geodata.nationaalgeoregister.nl/beta/topotiles-viewer/styles/achtergrond.json to see a complete styling JSON for getting a map of the Netherlands. 
+We can go on and on with adding layers.
 
-Of kijk bij de documentatie over hoe de tegel set in elkaar zit.https://github.com/PDOK/vectortiles-bgt-brt 
+
+:arrow_forward: Have a look at http://geodata.nationaalgeoregister.nl/beta/topotiles-viewer/styles/achtergrond.json to see a complete styling JSON for getting a map of the Netherlands. 
+
+:arrow_forward: Also have a look at the [PDOK Vector Tile documentation](https://github.com/PDOK/vectortiles-bgt-brt ) on how the vector tile set is build up.
+
+:arrow_forward: Try adding more layers, like roads and buildings. Change the colors and make your own map! 
+
+From here on the steps do not contain any specific action but are just an exlenation about the possibilities in the style.json. 
+
+* [WebGL support](webgl-support)
+* [Glyphs & Fonts](#glyps-&-fonts)
+* [Sprites & Icons](#sprites-&-icons)
+* [Fill-extrusion](#fill-extrusion)
+* [Interaction](#interaction)
+
+
+## Make a beautifull map visualisation
+
+Verander de map settings zodat je een mooi beeld krijgt.
+Werk aan de kleuren, de extrusion.
+
+Kijk of je je eigen filters kan toe voegen. 
+
+Gebruik de data van PDOK! Kijk voor inspiratie hier eens [inspiratie](extra/inspiratie.json)
+
+En gebruik de Mapbox Style Spec!! 
+
+https://www.mapbox.com/mapbox-gl-js/style-spec/ 
+
+er staan ook veel voorbeelden. https://www.mapbox.com/mapbox-gl-js/example/simple-map/
+
+Think about 
+
+* Color
+* Typography
+* Icons
+* Texture
+
+
+But also about:
+
+* Hierarchy
+* Scale 
+* Density
+* Zoom levels
+
+
+HAve a look at :link: https://www.mapbox.com/resources/guide-to-map-design-part-1.pdf
+
+##  WebGL support
+
+Do you want a pop-up when someone opens you application and does not have WebGL support? Add the following code to your JavaSript file:
+
+```js
+    // Check for Mapbox gl support:
+    if (!mapboxgl.supported()) {
+        alert('Your browser does not support Mapbox GL');
+    };
+```
 
 ## Glyphs & Fonts
 
-In order to add labels we need a font. Fonts have also to be converted to `pbf`, in order to render them with WebGL, these are called Glyphs. Mapbox provides some fonts glyphs but then you need the Mapbox token again.
+In order to add labels we need a font. Fonts have also to be converted to `pbf`, in order to render them with WebGL, these are called Glyphs. Mapbox provides some fonts glyphs but then there are also some open source alternatives and of course we can host them ourselves. (see Advanced [[Glyps]], [[Fonts]])
 
 We add the `glyphs` reference at the top of our style specification. 
 
@@ -186,7 +241,8 @@ Now we can add a label layer of type `symbol` :
         }
 ```
 
-There are a lot of options to style your labels. Have a look at :https://www.mapbox.com/mapbox-gl-js/style-spec#layers-symbol 
+There are a lot of options to style your labels. Have a look at 
+:https://www.mapbox.com/mapbox-gl-js/style-spec#layers-symbol 
 
 The most important is `"text-field" : "{name}"`. This takes the `name` attirubute to assign the label text.
 
@@ -194,7 +250,24 @@ Then `"text-font":"["Open Sans Regular"]` gets the Open Sans font which is avail
 
 `"text-size"` and `"text-color"` are also very important! 
 
-:arrow_forward: Add labels to your map! We gebruiken de PDOK bron hiervoor. https://github.com/PDOK/vectortiles-bgt-brt kan je vinden in welke laag de labels zitten.
+:arrow_forward: Add labels to your map! Use the PDOK labels. In the [PDOK vector Tile Documentation](https://github.com/PDOK/vectortiles-bgt-brt) you can find the layer name. 
+
+### Glyph sources:
+
+[Mapbox Fonts]()
+
+    "glyphs": "mapbox://fonts/openmaptiles/{fontstack}/{range}.pbf",
+
+[Open map tiles Glyphs](https://github.com/openmaptiles/fonts)
+
+    "glyphs": "http://fonts.openmaptiles.org/{fontstack}/{range}.pbf",
+
+    "glyphs" : "https://free.tilehosting.com/fonts/{fontstack}/{range}.pbf?key={key}"
+
+[Maptiler](https://cloud.maptiler.com/maps/basic/)
+
+    "glyphs" : "https://maps.tilehosting.com/fonts/{fontstack}/{range}.pbf.pict?key=ownkey"
+
 
 ## Sprites & Icons
 
@@ -205,12 +278,22 @@ Your style also requires image sprites used for patterns and icons.
 In order to create your own sprites and self-host them via HTTP, you need to use the spritezero-cli. See the advanced [[Sprite]] tutorial to make them yourself. 
 
 
+### Sprite sources:
+
+[Openmaptiles](https://github.com/openmaptiles/klokantech-basic-gl-style)
+
+    "sprite": "https://openmaptiles.github.io/klokantech-basic-gl-style/sprite"
+
+[Maptiler](https://cloud.maptiler.com/maps/basic/)
+
+    "sprite": "https://maps.tilehosting.com/styles/basic/sprite"
+
 
 ##  Fill-Extrusion
 
 Do you want this cool 3D effect? This is called `fill-extrusion`.
 
-A fill-extrusion is only possible on polygons! Therefore our points have to be pre-processed to make it into polygons. This is allready done for you with Qgis buffers. 
+A fill-extrusion is only possible on polygons! Therefore our points have to be pre-processed to make it into polygons. This is already done for you with Qgis buffers. 
 
 The type of layer is `fill-extrusion`:
 
@@ -240,9 +323,9 @@ The type of layer is `fill-extrusion`:
         },
 ```
 
-:arrow_forward: Probeer 1 of meer lagen te in 3D te krijgen! (extrusion == 2,5D )
+:arrow_forward: Try to get one or more layers in fill-extrusion. (extrusion == 2,5D )
 
-:no_entry_sign: [ Solution](extra/06_mystyle.json)
+<!-- :no_entry_sign: [ Solution](extra/06_mystyle.json) -->
 
 ## Interaction
 
@@ -285,9 +368,8 @@ In Stijl bestand een laag toevoegen. De laag heeft een leeg filter. Dus het laat
 
 :arrow_forward: Voeg dit toe in `style.json` 
 
-## More JavaScript options
 
-#### Get feature information in pop-up
+## Get feature information in pop-up
 
 ```js
     // Get polygon infromation
@@ -298,16 +380,12 @@ In Stijl bestand een laag toevoegen. De laag heeft een leeg filter. Dus het laat
         .addTo(map);
     });
 ```
-#### check for WebGL support
 
-Do you want a pop-up when someone opens you application and does not have WebGL support? Add the following code to your JavaSript file:
+On the Mapbox Example page there are more JavaScript interaction examples to find! Check out these:
 
-```js
-    // Check for Mapbox gl support:
-    if (!mapboxgl.supported()) {
-        alert('Your browser does not support Mapbox GL');
-    };
-```
+- 
+- 
+
 
 ## Some styling tips.
 
@@ -316,43 +394,8 @@ Do you want a pop-up when someone opens you application and does not have WebGL 
 * Is your map slow? Check out :link: [Improve the performance of your MapboxGL map](https://www.mapbox.com/help/mapbox-gl-js-performance/)
 * Using a lot a fill-extrusions will also make your map slow. 
 
-
-## Make a beautifull map visualisation
-
-Verander de map settings zodat je een mooi beeld krijgt.
-Werk aan de kleuren, de extrusion.
-
-Kijk of je je eigen filters kan toe voegen. 
-
-Gebruik de data van PDOK! Kijk voor inspiratie hier eens [inspiratie](extra/inspiratie.json)
-
-En gebruik de Mapbox Style Spec!! 
-
-https://www.mapbox.com/mapbox-gl-js/style-spec/ 
-
-er staan ook veel voorbeelden. https://www.mapbox.com/mapbox-gl-js/example/simple-map/
-
-Think about 
-
-* Color
-* Typography
-* Icons
-* Texture
-
-
-But also about:
-
-* Hierarchy
-* Scale 
-* Density
-* Zoom levels
-
-
-HAve a look at :link: https://www.mapbox.com/resources/guide-to-map-design-part-1.pdf
-
-## sources to use 
-
-### Tiles
+ 
+ ## Other Tile sources
 
 [PDOK](https://github.com/PDOK/vectortiles-bgt-brt) BGT and BRT data
 
@@ -367,29 +410,10 @@ HAve a look at :link: https://www.mapbox.com/resources/guide-to-map-design-part-
 
     http://tile.mapzen.com/mapzen/vector/v1/{layers}/{z}/{x}/{y}.{format}?api_key={api_key}
 
+Want to make your own tiles? Check out the advanced part. [[Start Advanced]]
 
-### Fonts (Glyphs)
 
-[Mapbox Fonts]()
 
-    "glyphs": "mapbox://fonts/openmaptiles/{fontstack}/{range}.pbf",
+When you are happy with your map design, let's go and publish it online! 
 
-[Open map tiles Glyphs](https://github.com/openmaptiles/fonts)
-
-    "glyphs": "http://fonts.openmaptiles.org/{fontstack}/{range}.pbf",
-
-    "glyphs" : "https://free.tilehosting.com/fonts/{fontstack}/{range}.pbf?key={key}"
-
-[Maptiler](https://cloud.maptiler.com/maps/basic/)
-
-    "glyphs" : "https://maps.tilehosting.com/fonts/{fontstack}/{range}.pbf.pict?key=ownkey"
-
-### Sprites
-
-[Openmaptiles](https://github.com/openmaptiles/klokantech-basic-gl-style)
-
-    "sprite": "https://openmaptiles.github.io/klokantech-basic-gl-style/sprite"
-
-[Maptiler](https://cloud.maptiler.com/maps/basic/)
-
-    "sprite": "https://maps.tilehosting.com/styles/basic/sprite"
+:arrow_right: Go to the next step [[hosting on github]]! 
