@@ -10,6 +10,7 @@
 
 
 **Advanced**
+
 [[Making your own]]
 
 1. [[OpenMapTiles]]
@@ -21,9 +22,9 @@
 
 
 **In case you need it:**
-* [[Troubleshooting]]
+* [[Troubleshooting]] WebGL support? 
+* [[CORS headers]]
+* [[running things locally]]
 * [Making a Web page](https://github.com/NieneB/Webmapping_for_beginners/wiki/Making-a-web-page)
-* [[Running things locally]]
-
 
 [[Interesting Links]]

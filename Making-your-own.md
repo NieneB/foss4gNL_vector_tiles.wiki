@@ -11,9 +11,12 @@ What you need to know or have:
 
 There are a few thing you can do, depending on your own whishes:
 
-With [[OpenMap Tiles]] you can serve existing tiles and styles.
-[[Tegola]] and [[T-rex]] serve data from your own PostGIS database to Vector tiles.
+## Serving & Generating
+With [[OpenMapTiles]] you can serve existing tiles and styles.
+[[Tegola]] and [[T-rex]] serve data from your own PostGIS database to Vector tiles. You can also use these to cache your tiles. 
 
-To customize your map further we can create our own [[Sprites]] and [[Glyphs]].
+## Customizing
+To customize your map further we can create our own [[Sprite]] and [[Glyphs]].
 
+## Viewing
 The section [[Qgis]] is a short explanation about viewing your tiles in Qgis
