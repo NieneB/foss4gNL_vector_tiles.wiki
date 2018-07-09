@@ -22,7 +22,7 @@ The map style itself is written as rules which define its visual appearance usin
 * What data to draw [Sources](#sources)
 * What order to draw the data in. [Layers](#layers)
 * How to style the data when drawing it. [Layers](#layers)
-* Which fonts and icons to use. [Glyphs & Fonts](#glyps-&-fonts),   [Sprites & Icons](#sprites-&-icons)
+* Which fonts and icons to use. [Glyphs & Fonts](#glyps--fonts),   [Sprites & Icons](#sprites--icons)
 
 This is the basics of a style.json:  
 
@@ -154,12 +154,20 @@ For inspiration:
 From here on the steps do not contain any specific action but are just an explanation about the possibilities in the style.json. You can use these to create your own map.
 
 * [WebGL support](#webgl-support)
-* [Glyphs & Fonts](#glyps-&-fonts)
-* [Sprites & Icons](#sprites-&-icons)
+* [Glyphs & Fonts](#glyps--fonts)
+* [Sprites & Icons](#sprites--icons)
 * [Fill-extrusion](#fill-extrusion)
 * [Interaction](#interaction)
 * [Styling tips](#some-styling-tips)
-* [Other sources to use](#other-sources)
+* [Other sources to use](#other-tile-sources)
+
+
+:link: https://www.mapbox.com/help/glossary/    
+
+
+When you are happy with your map design, let's go and publish it online! 
+
+:arrow_right: Go to the next step [[hosting on github]]! 
 
 ---------------------------------------------------------------------
 
@@ -266,11 +274,93 @@ Then `"text-font":"["Open Sans Regular"]` gets the Open Sans font which is avail
 
 ## Sprites & Icons
 
-Your style also requires image sprites used for patterns and icons.
+A sprite is a single image containing all icons included in a style. Sprites are often used in web development and even video games to improve performance. By combining lots of small images into a single image (sprite), you can reduce the number of requests needed to fetch all the images, improving performance and making your map faster.
+
+:link: https://www.mapbox.com/help/define-sprite/
+:link: https://www.mapbox.com/mapbox-gl-js/style-spec/#sprite
+
+Your style requires the image sprites used for patterns and icons.
 
     "sprite": "http://openmaptiles.org/sprites/"
 
+The link contains 2 files:
+
+* a png file with the images
+* a json file with the x and y location and reference name to the images. 
+
+The 2 files have the same file name. 
+
+Example of an icon in the `json` file: 
+
+```
+"airport-15": {
+  "width": 42,
+  "height": 42,
+  "x": 76,
+  "y": 300,
+  "pixelRatio": 2,
+  "visible": true
+}
+```
+This means that you can reference an icon by name, such as "airport-15", and our map renderer will reference the JSON file to get data about the icon and then only show the sprite at that specific icon.
+
 In order to create your own sprites and self-host them via HTTP, you need to use the spritezero-cli. See the advanced [[Sprite]] tutorial to make them yourself. 
+
+For now we can use the OpenMaptile sprites. If you have a look at the
+[Openmaptiles Github](https://github.com/openmaptiles/klokantech-basic-gl-style) you can find the available icons and their reference name. 
+
+Use this sprite source in your `style.json`: 
+
+    "sprite": "https://openmaptiles.github.io/klokantech-basic-gl-style/sprite"
+
+
+To make a icon in your map we need a layer with type `symbol`:
+
+ ```json
+ {
+            "id": "poi-park",
+            "type": "symbol",
+            "source": "oms",
+            "source-layer": "poi",
+            "minzoom": 15,
+            "filter": [
+                "all",
+                [
+                    "==",
+                    "$type",
+                    "Point"
+                ],
+                [
+                    "in",
+                    "subclass",
+                    "park",
+                    "playground"
+                ]
+            ],
+            "layout": {
+                "icon-image": "playground_11",
+                "text-padding": 2,
+                "text-font": [
+                    "Lato"
+                ],
+                "text-anchor": "center",
+                "text-field":"{name}",
+                "text-offset": [
+                    0,
+                    0.6
+                ],
+                "text-size": 12,
+                "text-max-width": 9
+            },
+            "paint": {
+                "text-halo-blur": 0.5,
+                "text-color": "#79906c",
+                "text-halo-width": 1,
+                "text-halo-color": "#ffffff"
+            }
+        },
+```
+:information: In the `layout` we specify the `"icon-image"` to use. This is the reference name that is defined in the sprite.json file. 
 
 
 ### Sprite sources:
@@ -418,9 +508,3 @@ On the Mapbox Example page there are more JavaScript interaction examples to fin
     http://tile.mapzen.com/mapzen/vector/v1/{layers}/{z}/{x}/{y}.{format}?api_key={api_key}
 
 Want to make your own tiles? Check out the advanced part. [[Start Advanced]]
-
-
-
-When you are happy with your map design, let's go and publish it online! 
-
-:arrow_right: Go to the next step [[hosting on github]]! 
