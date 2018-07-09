@@ -1,6 +1,10 @@
-# Serving tiles with OpenMapTiles Server
+# Serving vector and raster tiles with OpenMapTiles Server
 
-Assuming you have Docker isntalled:
+https://openmaptiles.org/docs/host/tileserver-gl/
+
+Main documentation https://tileserver.readthedocs.io/en/latest/ 
+
+Assuming you have Docker installed:
 
 ## 1. Download a mbtiles file
 
@@ -17,6 +21,8 @@ Size: 910.34 MB / Format: MBTiles (PBF)
 ## 2.  Install the server
     
     docker pull klokantech/tileserver-gl
+    docker run -it -v $(pwd):/data -p 8080:80 klokantech/tileserver-gl
+
     docker run --rm -it -v $(pwd):/data -p 8080:80 klokantech/openmaptiles-server
 
 https://tileserver.readthedocs.io/en/latest/installation.html#docker

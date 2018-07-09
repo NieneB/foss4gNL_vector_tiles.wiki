@@ -121,6 +121,7 @@ Example:
 ```
 
 ## Links:
-http://plugins.qgis.org/plugins/vector_tiles_reader/
-https://github.com/geometalab/Vector-Tiles-Reader-QGIS-Plugin
-https://giswiki.hsr.ch/Vector_Tiles_Reader_QGIS_Plugin
+
+* http://plugins.qgis.org/plugins/vector_tiles_reader/
+* https://github.com/geometalab/Vector-Tiles-Reader-QGIS-Plugin
+* https://giswiki.hsr.ch/Vector_Tiles_Reader_QGIS_Plugin

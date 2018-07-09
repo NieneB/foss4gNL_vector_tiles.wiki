@@ -1,17 +1,28 @@
 # Tegola
 
+
+* Native geometry processing (simplification, clipping, make valid, intersection, contains, scaling, translation)
+* Mapbox Vector Tile v2 specification compliant.
+* Embedded viewer with auto generated style for quick data visualization and inspection.
+* Support for PostGIS as a data provider. Extensible to support additional data providers.
+* Local filesystem caching. Extensible design to support additional cache backends.
+* Cache seeding to fill the cache prior to web requests.
+* Parallelized tile serving and geometry processing.
+* Support for Web Mercator (3857) and WGS84 (4326) projections.
+
+
 :link: https://github.com/go-spatial/tegola
 
+Documentation on  https://hub.docker.com/r/gospatial/tegola/ or tegola.io
 
-## Docker
 
-https://hub.docker.com/r/gospatial/tegola/
+## Run with Docker
 
     docker pull gospatial/tegola
 
-Check if working:
+Run command line tool help to test if tegola is working:
 
-    docker run --rm gospatial/tegola /opt/tegola -h
+    docker run --rm gospatial/tegola:latest /opt/tegola -h
 
 :information_source: `--rm` removes the Docker container on exit. 
 :information_source: `-h` runs the help command of Tegola. 

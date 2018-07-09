@@ -16,12 +16,13 @@
 3. [[T-rex]]
 3. [[Glyphs]]
 4. [[Sprite]]
+5. Vector Tiles in [[Qgis]]
+
 
 **In case you need it:**
 * [[Troubleshooting]]
 * [Making a Web page](https://github.com/NieneB/Webmapping_for_beginners/wiki/Making-a-web-page)
-* [[Running a local server]]
-* Vector Tiles in [[Qgis]]
+* [[Running things locally]]
 
 
 [[Interesting Links]]
