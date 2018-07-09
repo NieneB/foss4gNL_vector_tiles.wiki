@@ -553,9 +553,8 @@ https://github.com/PDOK/vectortiles-bgt-brt
 
 https://forum.pdok.nl/t/vector-tiles-brt-en-bgt-via-pdok/1103/12
 
-
-```json
-        http://geodata.nationaalgeoregister.nl/beta/topotiles/{z}/{x}/{y}.pbf
+```
+http://geodata.nationaalgeoregister.nl/beta/topotiles/{z}/{x}/{y}.pbf
 ```
 
 ## Amsterdam
