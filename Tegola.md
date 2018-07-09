@@ -1,7 +1,6 @@
 # Tegola
 
-With Tegola you can serve and cache vector tiles directly from a PostGIS database. 
-
+Tegola is a vector tile server delivering Mapbox Vector Tiles leveraging PostGIS as the data provider.
 
 * Native geometry processing (simplification, clipping, make valid, intersection, contains, scaling, translation)
 * Mapbox Vector Tile v2 specification compliant.
