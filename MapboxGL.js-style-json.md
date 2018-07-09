@@ -480,8 +480,9 @@ We can also see attribute information about a feature on a mouse click.
 
 On the Mapbox Example page there are more JavaScript interaction examples to find! Check out these:
 
-- 
-- 
+- https://www.mapbox.com/mapbox-gl-js/example/hover-styles/
+- https://www.mapbox.com/mapbox-gl-js/example/center-on-symbol/
+- https://www.mapbox.com/mapbox-gl-js/example/using-box-queryrenderedfeatures/
 
 
 ## Some styling tips.
@@ -507,4 +508,4 @@ On the Mapbox Example page there are more JavaScript interaction examples to fin
 
     http://tile.mapzen.com/mapzen/vector/v1/{layers}/{z}/{x}/{y}.{format}?api_key={api_key}
 
-Want to make your own tiles? Check out the advanced part. [[Start Advanced]]
+Want to make your own tiles? Check out the advanced part. 
