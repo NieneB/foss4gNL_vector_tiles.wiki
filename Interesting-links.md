@@ -16,6 +16,16 @@
 * https://bocoup.com/blog/exploring-new-technologies-for-making-maps-vector-tiles-webgl-part-one
 * http://mike.teczno.com/img/Geomeetup-slides-2013-04.pdf
 
+https://www.mapbox.com/vector-tiles/
+https://github.com/mapbox/vector-tile-spec
+https://github.com/mapbox/tilejson-spec
+https://www.mapbox.com/vector-tiles/specification/
+http://www.maptiler.org/google-maps-coordinates-tile-bounds-projection/
+
+
+https://wiki.openstreetmap.org/wiki/Zoom_levels 
+
+
 ## Examples
 
 * https://www.mapbox.com/gallery/

@@ -508,4 +508,32 @@ On the Mapbox Example page there are more JavaScript interaction examples to fin
 
     http://tile.mapzen.com/mapzen/vector/v1/{layers}/{z}/{x}/{y}.{format}?api_key={api_key}
 
+
+# Vector Tiles in the Netherlands
+
+## PDOK 
+
+https://github.com/PDOK/vectortiles-bgt-brt
+https://forum.pdok.nl/t/vector-tiles-brt-en-bgt-via-pdok/1103/12
+
+## Amsterdam
+
+https://api.data.amsterdam.nl/api/
+
+https://t1.data.amsterdam.nl/wm/{z}/{x}/{y}.pbf 
+https://github.com/maptime-ams/vector-tiles-workshop/blob/master/Workshop_Materials/Amsterdam/main.js
+https://github.com/maptime-ams/vector-tiles-workshop/wiki
+
+## ESRI
+
+http://blogs.esri.nl/de-topografische-basiskaart-een-vertrouwd-beeld-met-nieuwe-technologie/    
+
+https://tiles.arcgis.com/tiles/nSZVuSZjHpEZZbRo/arcgis/rest/services/Topo_RD/VectorTileServer/tile/1/0/0.pbf
+https://www.arcgis.com/home/item.html?id=c8cb478cd4da4206a56e2a2fba545ccf
+
+## Openmaptiles
+
+https://openmaptiles.com/downloads/europe/netherlands/
+
+
 Want to make your own tiles? Check out the advanced part. 
