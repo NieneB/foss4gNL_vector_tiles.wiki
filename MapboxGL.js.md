@@ -29,7 +29,7 @@ We will start with the most basic form of using MapboxGL.js using their already 
 </html>
 ```
 
-:arrow_forward: Save the file in `yourDirectory` and call the file `index.html`.
+:arrow_forward: Save the file in :open_file_folder:`yourDirectory` and call the file `index.html`.
 
 :arrow_forward: Change the title to “My first MapoxGL map".
 
@@ -44,7 +44,7 @@ The `<div>` is a kind of frame where our map will come! This frame does not cont
 
 ### CSS 
 
-:arrow_forward: Open a new file and save this as `main.css` in `yourDirectory`.
+:arrow_forward: Open a new file and save this as `main.css` in :open_file_folder:`yourDirectory`.
 
 With CSS we will style our `<div>` object. In the `main.css` we will reference to the `<div>` with a "#map" selector which indicates a object with the `id="map"` in the HTML. Now set the rule height(and optional width). 
 
@@ -88,7 +88,8 @@ Now we will add the JavaScrip Library MapboxGL.js.
 
 The last thing we need is add is a JavaScript file for our own custom JavaScript. 
 
-:arrow_forward: Make a new file and save the file in `yourDirectory` and call the file `main.js`.
+:arrow_forward: Make a new file and save the file in :open_file_folder:`yourDirectory`
+ and call the file `main.js`.
 
 :arrow_forward: Now include the `<script>` in the `<body>` of your HTML file. 
 

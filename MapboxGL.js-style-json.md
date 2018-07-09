@@ -123,6 +123,55 @@ We can go on and on with adding layers.
 
 :arrow_forward: Also have a look at the [PDOK Vector Tile documentation](https://github.com/PDOK/vectortiles-bgt-brt ) on how the vector tile set is build up.
 
+## Adding a GeoJSON
+We can add multiple sources to our style spec. Let's add our points from the GeoJSON. 
+
+```json
+"aardbeving_points":{
+    "type": "geojson",
+    "data": "../cursusdata/aardbevingen_NL.geojson"
+}
+```
+:arrow_forward: Add the source to the `style.json` 
+
+And define a point layer:
+
+```
+{
+    "id": "aardbeving",
+    "type": "circle",
+    "source": "aardbeving_points",
+    "maxzoom": 22,
+    "minzoom": 0,
+    "paint":{
+        "circle-radius": 5,
+        "circle-color":{
+            "type": "categorical",
+            "property": "TYPE",
+            "stops":[
+                ["ind", "#f3ec9c"],
+                ["tec", "#F5CB5B"]
+            ]
+        }
+    }
+}
+```
+:arrow_forward: Try the same for the municipalities! 
+
+###  Slow?
+
+Adding a lot of GeoJSON's makes the map slow.. Therefore Vector Tiles are so important! We created the tiles for you already. This is the source URL:
+
+    https://vt1.maps.geocoders.nl/gmd/{z}/{x}/{y}.pbf
+
+:arrow_forward: See if you can replace the GeoJSON source by the custom vector tile source. Also do not forget to change your `layer` type and style!
+
+The custom tile set contains the following layers:
+
+* `gemeenten` (polygonen)
+* `aardbevingen_point` (punten)
+* `aardbevingen_buffer`  (polygonen)
+
 
 ## Make a beautiful map visualization. 
 
@@ -508,8 +557,6 @@ On the Mapbox Example page there are more JavaScript interaction examples to fin
 
     http://tile.mapzen.com/mapzen/vector/v1/{layers}/{z}/{x}/{y}.{format}?api_key={api_key}
 
-
-# Vector Tiles in the Netherlands
 
 ## PDOK 
 
