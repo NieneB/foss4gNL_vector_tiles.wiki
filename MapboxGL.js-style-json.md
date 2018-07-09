@@ -9,20 +9,20 @@ The link `style: 'mapbox://styles/nieneb/cjg3h8yp80oi82rldxukpu0oi',` contains e
 
 Mapbox Studio's style editor provides the user interface where you can define your map style. Behind the scenes, Studio creates the style.json and hosts it on the Mapbox Styles API when published. This style is then accessible via endpoint to add to your map.
 
-If we use the Mapbox hosting we need an access token. But we can also generate and host this all ourselves! We can do this by making a `style.json` file. According to the Mapbox [style specifications](https://www.mapbox.com/mapbox-gl-js/style-spec/).
-
-Here we will make our own style.json. 
-
+If we use the Mapbox hosting we need an access token. But we can also generate and host this all ourselves! We can do this by making a `style.json` file.
 
 The style definition is most commonly supplied in a `JSON` format. :link: Mapbox provides good documentation on the [style specifications](https://www.mapbox.com/mapbox-gl-js/style-spec/)
 
-## the style.json
+Here we will make our own style.json. 
+
+## The style.json
 
 The map style itself is written as rules which define its visual appearance using the Mapbox GL Style Specification. It specifies:
 
-* What data to draw
-* What order to draw the data in
-* How to style the data when drawing it
+* What data to draw [Sources](#sources)
+* What order to draw the data in. [Layers](#layers)
+* How to style the data when drawing it. [Layers](#layers)
+* Which fonts and icons to use. [Glyphs & Fonts](#glyps-&-fonts),   [Sprites & Icons](#sprites-&-icons)
 
 This is the basics of a style.json:  
 
@@ -119,36 +119,20 @@ There are more options you can give to a layer. For example:
 
 We can go on and on with adding layers.
 
-
 :arrow_forward: Have a look at http://geodata.nationaalgeoregister.nl/beta/topotiles-viewer/styles/achtergrond.json to see a complete styling JSON for getting a map of the Netherlands. 
 
 :arrow_forward: Also have a look at the [PDOK Vector Tile documentation](https://github.com/PDOK/vectortiles-bgt-brt ) on how the vector tile set is build up.
 
+
+## Make a beautiful map visualization. 
+
 :arrow_forward: Try adding more layers, like roads and buildings. Change the colors and make your own map! 
 
-From here on the steps do not contain any specific action but are just an exlenation about the possibilities in the style.json. 
+Change your map settings so you get a nice view. Change colors, add extrusions and layers. Also see if you can use filters.
 
-* [WebGL support](webgl-support)
-* [Glyphs & Fonts](#glyps-&-fonts)
-* [Sprites & Icons](#sprites-&-icons)
-* [Fill-extrusion](#fill-extrusion)
-* [Interaction](#interaction)
+:link: Make use of the Mapbox style spec: https://www.mapbox.com/mapbox-gl-js/style-spec/ 
 
-
-## Make a beautifull map visualisation
-
-Verander de map settings zodat je een mooi beeld krijgt.
-Werk aan de kleuren, de extrusion.
-
-Kijk of je je eigen filters kan toe voegen. 
-
-Gebruik de data van PDOK! Kijk voor inspiratie hier eens [inspiratie](extra/inspiratie.json)
-
-En gebruik de Mapbox Style Spec!! 
-
-https://www.mapbox.com/mapbox-gl-js/style-spec/ 
-
-er staan ook veel voorbeelden. https://www.mapbox.com/mapbox-gl-js/example/simple-map/
+:link: Mapbox also provides a lot of examples: https://www.mapbox.com/mapbox-gl-js/example/simple-map/
 
 Think about 
 
@@ -157,7 +141,6 @@ Think about
 * Icons
 * Texture
 
-
 But also about:
 
 * Hierarchy
@@ -165,8 +148,20 @@ But also about:
 * Density
 * Zoom levels
 
+For inspiration:
+:link: Have a look at https://www.mapbox.com/resources/guide-to-map-design-part-1.pdf
 
-HAve a look at :link: https://www.mapbox.com/resources/guide-to-map-design-part-1.pdf
+From here on the steps do not contain any specific action but are just an explanation about the possibilities in the style.json. You can use these to create your own map.
+
+* [WebGL support](#webgl-support)
+* [Glyphs & Fonts](#glyps-&-fonts)
+* [Sprites & Icons](#sprites-&-icons)
+* [Fill-extrusion](#fill-extrusion)
+* [Interaction](#interaction)
+* [Styling tips](#some-styling-tips)
+* [Other sources to use](#other-sources)
+
+---------------------------------------------------------------------
 
 ##  WebGL support
 
@@ -329,9 +324,9 @@ The type of layer is `fill-extrusion`:
 
 ## Interaction
 
-Het leuke van zelf een kaart ontwikkelen is dat we de hele applicatie kunnen uitbouwen met JavaScript. Dit geeft je heel veel vrijheid met de interactiviteit. Je kan ook andere libraries gebruiken zoals D3.js en deze samen combineren. Denk aan grafieken, pop-ups, interactieve side panels, scroll stories etc. 
+The best part about developing your own map is we can add our own JavaScript interaction. This gives you a lot of freedom with the interactivity and the possibilities to extent your application with other libraries, like D3.js. Think about graphs, pop-ups, side panels, scroll stories. 
 
-Laten we een simpele muis actie toevoegen met Javascript
+Let's start with adding a simple mouse move action! 
 
 ```js
  //Adding hover effect
@@ -349,7 +344,7 @@ Laten we een simpele muis actie toevoegen met Javascript
 :arrow_forward: Add this code to your `main.js` JavaScript file.
 
 
-In Stijl bestand een laag toevoegen. De laag heeft een leeg filter. Dus het laat niets zien. totdat de javascript het filter aanpast op een muis beweging! 
+We need an extra layer in the `style.json`. We make the layer with an empty filter. So it does not show up on the map on initialization. With the `mousemove` event we can change the filter so the layer is rendered.  
 
 ```json
  {
@@ -366,20 +361,32 @@ In Stijl bestand een laag toevoegen. De laag heeft een leeg filter. Dus het laat
 },
 ```
 
-:arrow_forward: Voeg dit toe in `style.json` 
+:arrow_forward: Add this to the `style.json` 
 
+When you refresh your browser the Admin layer will change color on your mouse movement! 
 
 ## Get feature information in pop-up
+
+We can also see attribute information about a feature on a mouse click. 
+
+:arrow_forward: Add the following code to your JavaScript and change the `layer-name` to the layer you want to query. 
 
 ```js
     // Get polygon infromation
     map.on('click', 'layer-name', function (e) {
+    console.log(e.features[0]);
     new mapboxgl.Popup()
         .setLngLat(e.lngLat)
-        .setHTML(e.features[0].properties.height + ' meter')
+        .setHTML(e.features[0].properties)
         .addTo(map);
+
     });
 ```
+
+:arrow_forward: Refresh your browser. Does the pop-up show up when you click on a feature? 
+
+:information: The `console.log` statement logs the first `feature` of the clicked object `e`. :arrow_forward: Check your console logs for any errors or information about the feature. See if you can change the pop-up properties so it shows the information you want to see about object `e`. 
+
 
 On the Mapbox Example page there are more JavaScript interaction examples to find! Check out these:
 
