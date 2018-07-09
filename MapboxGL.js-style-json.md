@@ -544,43 +544,53 @@ On the Mapbox Example page there are more JavaScript interaction examples to fin
  
  ## Other Tile sources
 
-[PDOK](https://github.com/PDOK/vectortiles-bgt-brt) BGT and BRT data
-
-    http://geodata.nationaalgeoregister.nl/beta/topotiles/{z}/{x}/{y}.pbf
-
-[Maptiler]()
-
-    https://maps.tilehosting.com/data/v3.json?key=personalkey
-    https://maps.tilehosting.com/data/v3/{z}/{x}/{y}.pbf?key=personalkey"
-
-[Mapzen](https://mapzen.com/projects/vector-tiles/)
-
-    http://tile.mapzen.com/mapzen/vector/v1/{layers}/{z}/{x}/{y}.{format}?api_key={api_key}
-
 
 ## PDOK 
 
+BGT en BRT data. 
+
 https://github.com/PDOK/vectortiles-bgt-brt
+
 https://forum.pdok.nl/t/vector-tiles-brt-en-bgt-via-pdok/1103/12
+
+
+```json
+        http://geodata.nationaalgeoregister.nl/beta/topotiles/{z}/{x}/{y}.pbf
+```
 
 ## Amsterdam
 
 https://api.data.amsterdam.nl/api/
 
-https://t1.data.amsterdam.nl/wm/{z}/{x}/{y}.pbf 
 https://github.com/maptime-ams/vector-tiles-workshop/blob/master/Workshop_Materials/Amsterdam/main.js
+
 https://github.com/maptime-ams/vector-tiles-workshop/wiki
+
+
+```
+https://t1.data.amsterdam.nl/wm/{z}/{x}/{y}.pbf 
+```
 
 ## ESRI
 
-http://blogs.esri.nl/de-topografische-basiskaart-een-vertrouwd-beeld-met-nieuwe-technologie/    
+http://blogs.esri.nl/de-topografische-basiskaart-een-vertrouwd-beeld-met-nieuwe-technologie/
 
 https://tiles.arcgis.com/tiles/nSZVuSZjHpEZZbRo/arcgis/rest/services/Topo_RD/VectorTileServer/tile/1/0/0.pbf
+
 https://www.arcgis.com/home/item.html?id=c8cb478cd4da4206a56e2a2fba545ccf
 
 ## Openmaptiles
 
 https://openmaptiles.com/downloads/europe/netherlands/
+
+
+## Maptiler
+[Maptiler]()
+
+```
+    https://maps.tilehosting.com/data/v3.json?key=personalkey
+    https://maps.tilehosting.com/data/v3/{z}/{x}/{y}.pbf?key=personalkey"
+```
 
 
 Want to make your own tiles? Check out the advanced part. 
