@@ -82,6 +82,3 @@ Now you will have:
 Let's START! 
 
 :fast_forward: **Start with step one: [[Mapbox Studio]]**
-
-
-https://adventuresinmapping.com/2018/06/04/quake-depth-plate-motion/
