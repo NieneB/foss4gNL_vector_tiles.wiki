@@ -1,7 +1,6 @@
 # Mapbox studio
 
-[Mapbox Studio](https://www.mapbox.com/mapbox-studio/) is a good place to start making beautiful cartographic visualisations! 
-You can start using Mapbox Studio for free. But Mapbox Studio is not open source. When hosting a lot of your data on their services or using their service for commercial goals Mapbox has a pricing plan. 
+[Mapbox Studio](https://www.mapbox.com/mapbox-studio/) is a good place to start making beautiful cartographic visualisations! You can start using Mapbox Studio for free. However, as soon as you you intend to host a lot of your data on their servers or to use their service for commercial goals, Mapbox has a fee structure.
 
 :link: A open source alternative to Mapbox Studio is [Maputnik](https://maputnik.github.io/).
 
