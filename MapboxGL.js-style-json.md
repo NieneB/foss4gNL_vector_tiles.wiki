@@ -39,7 +39,7 @@ This is the basics of a style.json:
 
 The 2 most important for now are the `sources` and the `layers`. The sources tell us where our data is coming from. Vector Tiles or GeoJSON data for example. By setting `layers` we can style every separate layer available in the vector tiles and assigning it colours etc. 
 
-:arrow_forward: Have a look at this file [style.json]() in the text editor. 
+:arrow_forward: Have a look at this file [style.json](https://github.com/NieneB/foss4gNL_vector_tiles/blob/master/workshop_materials/style.json) in the text editor. 
 
 In order to use this we need to add the style file to the JavaScript map definition, instead of the mapbox url. We can also remove the access token now. 
 
@@ -360,7 +360,7 @@ To make a icon in your map we need a layer with type `symbol`:
             }
         },
 ```
-:information: In the `layout` we specify the `"icon-image"` to use. This is the reference name that is defined in the sprite.json file. 
+:information_source: In the `layout` we specify the `"icon-image"` to use. This is the reference name that is defined in the sprite.json file. 
 
 
 ### Sprite sources:
@@ -378,7 +378,7 @@ To make a icon in your map we need a layer with type `symbol`:
 
 Do you want this cool 3D effect? This is called `fill-extrusion`.
 
-A fill-extrusion is only possible on polygons! Therefore our points have to be pre-processed to make it into polygons. This is already done for you with Qgis buffers. 
+A fill-extrusion is only possible on polygons! 
 
 The type of layer is `fill-extrusion`:
 
@@ -475,7 +475,7 @@ We can also see attribute information about a feature on a mouse click.
 
 :arrow_forward: Refresh your browser. Does the pop-up show up when you click on a feature? 
 
-:information: The `console.log` statement logs the first `feature` of the clicked object `e`. :arrow_forward: Check your console logs for any errors or information about the feature. See if you can change the pop-up properties so it shows the information you want to see about object `e`. 
+:information_source: The `console.log` statement logs the first `feature` of the clicked object `e`. :arrow_forward: Check your console logs for any errors or information about the feature. See if you can change the pop-up properties so it shows the information you want to see about object `e`. 
 
 
 On the Mapbox Example page there are more JavaScript interaction examples to find! Check out these:
